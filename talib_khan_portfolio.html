@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talib Khan — AI Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0D0D0D;
+    --white: #FAFAF8;
+    --accent: #1A56DB;
+    --accent-light: #EBF0FE;
+    --muted: #6B7280;
+    --border: #E5E5E0;
+    --card: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4rem;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--black); }
+
+  /* HERO */
+  .hero {
+    padding: 7rem 4rem 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 54px;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    color: var(--black);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--black);
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--black); }
+
+  .hero-right { display: flex; flex-direction: column; gap: 12px; }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .stat-card:nth-child(1) { animation-delay: 0.1s; }
+  .stat-card:nth-child(2) { animation-delay: 0.2s; }
+  .stat-card:nth-child(3) { animation-delay: 0.3s; }
+  .stat-icon {
+    width: 42px; height: 42px;
+    background: var(--accent-light);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent);
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--black); }
+  .stat-label { font-size: 13px; color: var(--muted); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 4rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    margin-bottom: 3rem;
+    color: var(--black);
+  }
+
+  /* ABOUT */
+  #about { background: var(--black); color: var(--white); }
+  #about .section-label { color: #7EB7FA; }
+  #about .section-title { color: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text { font-size: 17px; line-height: 1.8; font-weight: 300; color: #D1D5DB; }
+  .about-text p + p { margin-top: 1rem; }
+  .about-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+  .pill {
+    background: rgba(255,255,255,0.08);
+    color: #D1D5DB;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .about-highlights { display: flex; flex-direction: column; gap: 1rem; }
+  .highlight-item {
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+  }
+  .highlight-item h4 { font-size: 15px; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+  .highlight-item p { font-size: 13px; color: #9CA3AF; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--white); }
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+  .exp-card:hover { border-color: var(--accent); }
+  .exp-role { font-size: 17px; font-weight: 500; margin-bottom: 4px; }
+  .exp-company { font-size: 14px; color: var(--accent); margin-bottom: 12px; font-weight: 400; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .exp-bullets li {
+    font-size: 14px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 3px;
+  }
+  .exp-date {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    text-align: right;
+  }
+  .exp-tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+    margin-top: 8px;
+  }
+
+  /* PROJECTS */
+  #projects { background: #F7F7F5; }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .project-type {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .project-title { font-family: 'DM Serif Display', serif; font-size: 20px; line-height: 1.25; }
+  .project-desc { font-size: 14px; color: var(--muted); line-height: 1.6; flex: 1; }
+  .project-metrics { display: flex; gap: 8px; flex-wrap: wrap; }
+  .metric-badge {
+    background: #F0FDF4;
+    color: #166534;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+    border: 1px solid #BBF7D0;
+  }
+  .project-tech { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tech-tag {
+    background: #F3F4F6;
+    color: #374151;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+  .skill-group-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .skill-group-icon { font-size: 16px; color: var(--accent); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    padding: 4px 11px;
+    border-radius: 6px;
+    font-weight: 400;
+  }
+
+  /* CERTIFICATIONS */
+  #certifications { background: #F7F7F5; }
+  .cert-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .cert-icon {
+    width: 40px; height: 40px;
+    background: var(--accent-light);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 18px; flex-shrink: 0;
+  }
+  .cert-name { font-size: 14px; font-weight: 500; }
+  .cert-issuer { font-size: 13px; color: var(--muted); }
+
+  /* CONTACT */
+  #contact { background: var(--black); }
+  #contact .section-label { color: #7EB7FA; }
+  #contact .section-title { color: var(--white); margin-bottom: 1rem; }
+  .contact-sub { font-size: 17px; color: #9CA3AF; font-weight: 300; margin-bottom: 2.5rem; }
+  .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.12); }
+  .contact-link svg { width: 16px; height: 16px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 13px;
+    color: #6B7280;
+  }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Talib Khan</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <span class="hero-tag">AI Product Manager</span>
+    <h1>Building <em>intelligent</em> products for tomorrow</h1>
+    <p class="hero-desc">Final-year AI/ML Engineering student passionate about turning machine learning capabilities into products people love. Experienced in LLM product design, AI roadmapping, and responsible AI development.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-icon">🤖</div>
+      <div>
+        <div class="stat-num">2 Internships</div>
+        <div class="stat-label">AI & ML product experience</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📦</div>
+      <div>
+        <div class="stat-num">3 AI Products</div>
+        <div class="stat-label">End-to-end product delivery</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎓</div>
+      <div>
+        <div class="stat-num">CGPA 7.8</div>
+        <div class="stat-label">B.E. AI/ML — VTU, Bengaluru</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About me</div>
+    <div class="section-title">Future AI Product Manager with technical depth</div>
+    <div class="about-grid">
+      <div>
+        <div class="about-text">
+          <p>I'm Talib Khan, a final-year AI/ML Engineering student at Visvesvaraya Technological University, Bengaluru. I sit at the intersection of technology and product — I can read a model evaluation report and write a PRD for the same feature in the same afternoon.</p>
+          <p>My experience spans building accessibility AI products, trust & safety systems, and ML pipelines at two AI companies. I believe the best AI products are those that are technically sound, user-centric, and responsibly built.</p>
+          <p>I'm actively seeking AI PM internships and APM programs where I can contribute to shaping the next generation of intelligent products.</p>
+        </div>
+        <div class="about-pills">
+          <span class="pill">LLM Product Design</span>
+          <span class="pill">Generative AI</span>
+          <span class="pill">Conversational AI</span>
+          <span class="pill">Responsible AI</span>
+          <span class="pill">Agile & Scrum</span>
+          <span class="pill">PRD Writing</span>
+        </div>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <h4>📍 Location</h4>
+          <p>Bengaluru, Karnataka, India</p>
+        </div>
+        <div class="highlight-item">
+          <h4>🎓 Education</h4>
+          <p>B.E. AI & ML — VTU<br>Graduating Year: 2027 · CGPA: 7.8</p>
+        </div>
+        <div class="highlight-item">
+          <h4>📧 Email</h4>
+          <p>tkntalibkhan@gmail.com</p>
+        </div>
+        <div class="highlight-item">
+          <h4>💻 GitHub</h4>
+          <p><a href="https://github.com/Talibkhan6666" target="_blank" style="color:#7EB7FA; text-decoration:none;">github.com/Talibkhan6666</a></p>
+        </div>
+        <div class="highlight-item">
+          <p>AI PM Internships · APM Programs · AI Strategy Roles</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Work experience</div>
+    <div class="section-title">Where I've built</div>
+    <div class="exp-list">
+
+      <div class="exp-card">
+        <div>
+          <div class="exp-role">AI Research Intern — Product & Intelligence</div>
+          <div class="exp-company">Charvex Global LLP</div>
+          <ul class="exp-bullets">
+            <li>Benchmarked 5+ AI/ML models for real-world deployment, producing feasibility reports that informed go/no-go product decisions.</li>
+            <li>Built Python preprocessing pipelines improving training data quality by ~30% and reducing model error rates.</li>
+            <li>Synthesized AI research into structured PRDs and technical briefs, enabling cross-functional alignment between engineering and stakeholders.</li>
+            <li>Identified AI solution gaps through first-principles analysis, contributing to feature prioritization and AI product strategy.</li>
+          </ul>
+          <span class="exp-tag">AI Product Strategy · PRD Writing · Model Evaluation</span>
+        </div>
+        <div>
+          <div class="exp-date">Dec 2025 – Apr 2026</div>
+          <div class="exp-date">Bengaluru</div>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div>
+          <div class="exp-role">AI Intern — ML Product Development</div>
+          <div class="exp-company">Alpixn Technologies Pvt. Ltd.</div>
+          <ul class="exp-bullets">
+            <li>Partnered with ML engineers across 3 sprint cycles using A/B evaluation frameworks, improving AI output quality by ~15%.</li>
+            <li>Prepared and validated 10K+ structured data samples for AI model training, ensuring data integrity aligned with product acceptance criteria.</li>
+            <li>Authored sprint-level AI product documentation supporting 100% on-time delivery of ML-powered product features.</li>
+          </ul>
+          <span class="exp-tag">Agile · A/B Testing · ML Product Development</span>
+        </div>
+        <div>
+          <div class="exp-date">May 2025 – Aug 2025</div>
+          <div class="exp-date">Bengaluru</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">AI Product Projects</div>
+    <div class="section-title">Products I've built</div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-type">Accessibility AI</div>
+        <div class="project-title">Indian Sign Language Translator</div>
+        <p class="project-desc">End-to-end AI product translating Indian Sign Language gestures into real-time text and speech. Defined user personas for 63M+ hearing/speech-impaired users in India and led the full product lifecycle from problem statement to delivery.</p>
+        <div class="project-metrics">
+          <span class="metric-badge">85%+ accuracy</span>
+          <span class="metric-badge">20+ user sessions</span>
+          <span class="metric-badge">63M+ users served</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">TensorFlow</span>
+          <span class="tech-tag">Computer Vision</span>
+          <span class="tech-tag">NLP</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">Trust & Safety AI</div>
+        <div class="project-title">AI Image Forgery Detection System</div>
+        <p class="project-desc">AI content integrity tool detecting manipulated or AI-generated images. Owned the product vision, defined evaluation rubrics, and iterated on CNN architecture to optimize the precision-recall tradeoff for media and legal verticals.</p>
+        <div class="project-metrics">
+          <span class="metric-badge">90%+ precision</span>
+          <span class="metric-badge">Product-market fit</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Deep Learning</span>
+          <span class="tech-tag">CNN</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">Workflow Automation</div>
+        <div class="project-title">Hotel Management Booking System</div>
+        <p class="project-desc">Full-stack automation product streamlining hotel booking, room allocation, and customer record management. Gathered stakeholder requirements and designed core user flows, reducing manual processing time by 40%.</p>
+        <div class="project-metrics">
+          <span class="metric-badge">40% time reduction</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">SQL</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Skills</div>
+    <div class="section-title">What I bring</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title"><span class="skill-group-icon">📋</span> Product Management</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PRD Writing</span>
+          <span class="skill-tag">AI Roadmapping</span>
+          <span class="skill-tag">Feature Prioritization</span>
+          <span class="skill-tag">OKRs & KPIs</span>
+          <span class="skill-tag">A/B Testing</span>
+          <span class="skill-tag">Go-to-Market for AI</span>
+          <span class="skill-tag">Jobs-to-be-Done</span>
+          <span class="skill-tag">Stakeholder Management</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title"><span class="skill-group-icon">🧠</span> AI & Technical</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Deep Learning</span>
+          <span class="skill-tag">NLP</span>
+          <span class="skill-tag">Computer Vision</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Generative AI</span>
+          <span class="skill-tag">LLM Applications</span>
+          <span class="skill-tag">RAG Basics</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title"><span class="skill-group-icon">🛠️</span> PM Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Notion</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Trello</span>
+          <span class="skill-tag">Google Analytics</span>
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">Power BI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title"><span class="skill-group-icon">⚙️</span> Frameworks</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Agile & Scrum</span>
+          <span class="skill-tag">User Research</span>
+          <span class="skill-tag">Market Research</span>
+          <span class="skill-tag">System Design</span>
+          <span class="skill-tag">Responsible AI</span>
+          <span class="skill-tag">Conversational AI</span>
+          <span class="skill-tag">Product Lifecycle Mgmt</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-label">Certifications</div>
+    <div class="section-title">Credentials</div>
+    <div class="cert-list">
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">Artificial Intelligence Fundamentals</div>
+          <div class="cert-issuer">IBM · 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">Course Completion Certificate</div>
+          <div class="cert-issuer">Infosys · 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">Internship Completion</div>
+          <div class="cert-issuer">Alpixn Technologies Pvt. Ltd. · 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <div class="section-title">Let's build something together</div>
+    <p class="contact-sub">Open to AI PM internships, APM programs, and AI strategy roles. Feel free to reach out.</p>
+    <div class="contact-links">
+      <a href="mailto:tkntalibkhan@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        tkntalibkhan@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/talib-khan-709a59375" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+      <a href="https://github.com/Talibkhan6666" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836a9.59 9.59 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        github.com/Talibkhan6666
+      </a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.35-1.35a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +91 9901118736
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Talib Khan · AI Product Manager · Bengaluru, India</p>
+</footer>
+
+</body>
+</html>
